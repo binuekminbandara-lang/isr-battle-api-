@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iSR Battle</title>
+  <style>
+    body {
+      margin: 0;
+      background: #182638;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    #game {
+      height: 65vh;
+      background: linear-gradient(#6bb9e8 60%, #468c45 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #player {
+      position: absolute;
+      bottom: 40%;
+      left: 48%;
+      font-size: 60px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+    }
+
+    button {
+      background: #34465c;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 20px;
+      font-size: 24px;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>iSR BATTLE</h2>
+
+<div id="game">
+  <div id="player">🏃</div>
+</div>
+
+<div class="controls">
+  <button id="left">⬅️</button>
+  <button id="right">➡️</button>
+  <button id="jump">JUMP</button>
+</div>
+
+<script>
+  const player = document.getElementById("player");
+  let x = 48;
+  let jumping = false;
+
+  function move(amount) {
+    x = Math.max(0, Math.min(85, x + amount));
+    player.style.left = x + "%";
+  }
+
+  function hold(id, amount) {
+    let timer;
+
+    const button = document.getElementById(id);
+
+    button.onpointerdown = () => {
+      move(amount);
+      timer = setInterval(() => move(amount), 30);
+    };
+
+    button.onpointerup = () => clearInterval(timer);
+    button.onpointerleave = () => clearInterval(timer);
+    button.onpointercancel = () => clearInterval(timer);
+  }
+
+  hold("left", -2);
+  hold("right", 2);
+
+  document.getElementById("jump").onclick = () => {
+    if (jumping) return;
+
+    jumping = true;
+    player.animate(
+      [
+        { transform: "translateY(0)" },
+        { transform: "translateY(-100px)" },
+        { transform: "translateY(0)" }
+      ],
+      { duration: 650 }
+    ).onfinish = () => jumping = false;
+  };
+</script>
+
+</body>
+</html>
